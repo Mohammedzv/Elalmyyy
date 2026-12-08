@@ -1,0 +1,8 @@
+{
+  "name": "elalmy-ai-draw",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ELALMY AI DRAW - AI art studio",
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "express": "^4.21.2" }
+}

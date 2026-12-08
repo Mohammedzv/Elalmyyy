@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d12">
+  <title>ELALMY AI DRAW — استوديو الرسم الذكي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">E</span><span>ELALMY <b>AI DRAW</b><small>YOUR PERSONAL AI ART STUDIO</small></span></a>
+    <span class="status"><i></i> استوديو الإبداع مفتوح</span>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow"><span>✦</span> حوّل صورك إلى فن</div>
+      <h1>صورتك… <em>بروح فنان.</em></h1>
+      <p>ارفع صورتك، اختار أسلوب الرسم، وشاهد الذكاء الاصطناعي يعيد رسمها. أو جرّب محاكاة الرسم بالقلم خطوة بخطوة.</p>
+    </section>
+
+    <section class="workspace">
+      <div class="controls panel">
+        <div class="section-heading"><span class="number">01</span><div><h2>اختار صورتك</h2><p>ارفع صورة من جهازك</p></div></div>
+        <label class="upload-zone" id="dropZone" for="fileInput">
+          <input id="fileInput" type="file" accept="image/*">
+          <span class="upload-icon">↥</span>
+          <strong>اضغط لرفع الصورة</strong>
+          <span>أو اسحب الصورة وضعها هنا</span>
+          <small>JPG · PNG · WEBP</small>
+        </label>
+        <div class="file-info" id="fileInfo" hidden><span>▧</span><b id="fileName">الصورة</b><button id="removeImage" title="إزالة الصورة">×</button></div>
+
+        <div class="section-heading style-heading"><span class="number">02</span><div><h2>اختار أسلوب الرسم</h2><p>كل لمسة لها طابع مختلف</p></div></div>
+        <div class="styles" id="styles">
+          <button class="style-card active" data-style="pencil"><span class="style-art pencil-art">✎</span><b>رصاص واقعي</b><small>Graphite</small></button>
+          <button class="style-card" data-style="charcoal"><span class="style-art charcoal-art">◒</span><b>فحم</b><small>Charcoal</small></button>
+          <button class="style-card" data-style="watercolor"><span class="style-art water-art">◉</span><b>ألوان مائية</b><small>Watercolor</small></button>
+          <button class="style-card" data-style="color"><span class="style-art color-art">✿</span><b>ألوان خشبية</b><small>Colored pencil</small></button>
+          <button class="style-card" data-style="ink"><span class="style-art ink-art">〰</span><b>حبر وخطوط</b><small>Ink drawing</small></button>
+          <button class="style-card" data-style="pastel"><span class="style-art pastel-art">✧</span><b>باستيل ناعم</b><small>Soft pastel</small></button>
+        </div>
+        <div class="section-heading mode-heading"><span class="number">03</span><div><h2>طريقة الرسم</h2><p>اختار التجربة المناسبة</p></div></div>
+        <div class="mode-switch">
+          <button class="mode active" data-mode="ai"><span>✦</span><b>ذكاء اصطناعي</b><small>إعادة رسم فنية للصورة</small></button>
+          <button class="mode" data-mode="trace"><span>✎</span><b>محاكاة بالقلم</b><small>شاهد الرسم يتكوّن تدريجياً</small></button>
+        </div>
+        <button class="draw-btn" id="drawBtn" disabled><span>✦</span> ابدأ الرسم <i>←</i></button>
+        <p class="privacy-note">🔒 صورتك لا تُعرض للعامة. تُرسل لخدمة الرسم فقط عند اختيار الذكاء الاصطناعي.</p>
+      </div>
+
+      <div class="result panel">
+        <div class="result-head"><div><span class="number">04</span><h2>لوحة الفنان</h2></div><span class="live-tag"><i></i> مساحة العمل</span></div>
+        <div class="canvas-wrap" id="canvasWrap">
+          <div class="empty-state" id="emptyState"><div class="empty-orbit"><span>✧</span></div><h3>هنا تبدأ الحكاية الفنية</h3><p>ارفع صورة من الجانب، وسنحوّلها إلى عمل فني مميز.</p></div>
+          <img id="resultImage" alt="نتيجة الرسم" hidden>
+          <canvas id="drawCanvas" hidden></canvas>
+          <div class="progress" id="progress" hidden><div class="progress-top"><span id="progressText">جاري تجهيز اللوحة...</span><b id="progressValue">0%</b></div><div class="progress-track"><i id="progressBar"></i></div></div>
+        </div>
+        <div class="result-footer"><div class="result-caption"><span class="spark">✦</span><span id="resultCaption">النتيجة الفنية ستظهر هنا</span></div><button class="download-btn" id="downloadBtn" disabled>↓ تحميل الرسمة</button></div>
+        <p class="hint" id="hint">ارفع صورة أولاً لتبدأ رحلتك الفنية.</p>
+      </div>
+    </section>
+    <footer><span>ELALMY AI DRAW</span><span>صُنع بشغف للفن والإبداع <b>✦</b></span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
