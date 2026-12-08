@@ -50,8 +50,16 @@ async function drawWithAI(){
   const steps=[28,46,63,79,91];let p=0;
   const ticker=setInterval(()=>{p=Math.min(p+1,steps.length-1);$("progressValue").textContent=steps[p]+"%";$("progressBar").style.width=steps[p]+"%";},3200);
   try{
-    const response=await fetch("/api/draw",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({image:sourceData,style:selectedStyle})});
-    const data=await response.json();clearInterval(ticker);
+    const apiBase = (window.ELALMY_API_BASE || "").replace(/\\/$/, "");
+    if (!apiBase) {
+      clearInterval(ticker);
+      throw new Error("الموقع منشور على GitHub Pages، وده لا يشغّل خادم الذكاء الاصطناعي. محاكاة الرسم بالقلم تعمل هنا، أما الرسم بالذكاء الاصطناعي فيحتاج نشر الخادم على استضافة تدعم Node.js وربط رابطها في config.js.");
+    }
+    const response=await fetch(`${apiBase}/api/draw`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({image:sourceData,style:selectedStyle})});
+    const raw = await response.text();
+    let data;
+    try { data = JSON.parse(raw); } catch { throw new Error("خادم الرسم رجّع صفحة غير متوقعة. تأكد من رابط API وأن الخادم يعمل."); }
+    clearInterval(ticker);
     if(!response.ok) throw new Error(data.error||"تعذر إنشاء الرسمة.");
     resultUrl=data.imageUrl;
     $("resultImage").src=resultUrl;$("resultImage").hidden=false;$("emptyState").hidden=true;$("drawCanvas").hidden=true;

@@ -1,0 +1,1 @@
+// بعد نشر server.js على استضافة Node.js، ضع رابط الخادم هنا بدون / في النهاية.\n// مثال: window.ELALMY_API_BASE = "https://your-api.example.com";\nwindow.ELALMY_API_BASE = "";\n
